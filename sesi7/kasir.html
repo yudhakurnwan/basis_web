@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir</title>
+    <link rel="stylesheet" href="kasir.css">
+</head>
+<body>
+    <div class="app">
+        <aside>
+            <h3>Pesanan</h3>
+            <input type="text" id="input_nama" placeholder="Nama pelanggan">
+            <div id="hasil">
+                <p class="kosong">Belum ada pesanan dihitung.</p>
+            </div>
+            <button id="tombol_hitung" class="btn-hitung">Hitung</button>
+            <button id="tombol_reset" class="btn-reset">Reset</button>
+        </aside>
+        <main>
+            <div class="atas">
+                <input type="search" id="cari" placeholder="Cari produk">
+                <button class="tab aktif" data-kat="semua">Semua</button>
+                <button class="tab" data-kat="makanan">Makanan</button>
+                <button class="tab" data-kat="minuman">Minuman</button>
+                <button class="tab" data-kat="lainnya">Lainnya</button>
+            </div>
+            <div class="grid" id="daftar_menu"></div>
+        </main>
+    </div>
+
+    <script>
+        var menu = [
+            {nama: "Nasi Goreng", kategori: "makanan", harga: 15000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaewAFj9KWHPrFFMAM53z7VRoVSQpequc6hSXnQn3UNA&s=10", jumlah: 0},
+            {nama: "Mie Ayam", kategori: "makanan", harga: 10000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmqE2kKWJmEfUcPkGefpNvGvPnmVjLNoPoKslCTJzNtQ&s=10", jumlah: 0},
+            {nama: "Es Teh", kategori: "minuman", harga: 5000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsXXRYmAQenu2cLob9HD0yQa0SCWJfnkeTDJCPCG5ESw&s=10", jumlah: 0},
+            {nama: "Es Jeruk", kategori: "minuman", harga: 7000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSamRoED2Sll1PCXDDHfJlnUbcr06bzKksDagpgdDuNEQ&s=10", jumlah: 0},
+            {nama: "Sate Ayam", kategori: "makanan", harga: 20000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhmVvQCw9EX3TXfp3iHpLFxujiaNyFwkcMXHdyihMDNw&s=10", jumlah: 0},
+            {nama: "Soto Ayam", kategori: "makanan", harga: 12000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs1EwzMUSCVDoWFDOaqM-AMdEAOhl1nQn5jWjIXfbefb5lyz0k8YYZWRdI0BhECZICOcDLtlI3uBtHfpv-V8toJpDBxjnIUDXV7F34CHJI_Q&s=10", jumlah: 0},
+            {nama: "Jus Alpukat", kategori: "minuman", harga: 15000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTCz66I2jYwgRH6A4PqF1EYtQj__GlqlOymdQvCEJ4Yg&s=10", jumlah: 0},
+            {nama: "Jus Mangga", kategori: "minuman", harga: 12000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBGCRadEl5NO4_VP0N5qYsTb8stkcPD8IOs9GrvhGp-w&s=10", jumlah: 0},
+            {nama: "Bakso", kategori: "makanan", harga: 15000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVqIds6VCgc-llVIz59Vlp0N_SiHRW44an0X0YB1GoyQ&s=10", jumlah: 0},
+            {nama: "Air Mineral", kategori: "minuman", harga: 4000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUSScHsejqISs7OZWrnwpL05D2iVEbVJobP9Cdv8sl7Q&s", jumlah: 0},
+            {nama: "Kopi", kategori: "minuman", harga: 8000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTykblLTQAQJpYS0BR4EhXJPWK8tXtZ90noZ_uLxVP_Sg&s=10", jumlah: 0},
+            {nama: "Roti Bakar", kategori: "lainnya", harga: 10000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSNlQiIjKF0gqTmX7n9eU3IgQ5iaJWpp5B2w3M8QVtdQ&s=10", jumlah: 0},
+            {nama: "Pisang Goreng", kategori: "lainnya", harga: 8000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEx22o9OqdHtfocRtJnGoQFEOQAajZ0nqvfYqkyRedKA&s=10", jumlah: 0},
+            {nama: "Es Campur", kategori: "minuman", harga: 12000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgnYu4tGvwcGtxmpNLfMnoDgY7TIPdcinI3ietfvrj_A&s=10", jumlah: 0},
+            {nama: "Nasi Uduk", kategori: "makanan", harga: 15000, gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHmmVvr91KiAShOVUUtPPIgiwQYQKmb1hAEju-xue1Nw&s=10", jumlah: 0}
+        ];
+        var kategoriAktif = "semua";
+
+        function rupiah(angka) {
+            return "Rp " + angka.toLocaleString("id-ID");
+        }
+
+        function tampilkanMenu() {
+            var kata = document.getElementById("cari").value.toLowerCase();
+            var html = "";
+            for (var i = 0; i < menu.length; i++) {
+                var m = menu[i];
+                if (kategoriAktif !== "semua" && m.kategori !== kategoriAktif) continue;
+                if (m.nama.toLowerCase().indexOf(kata) === -1) continue;
+                html += '<div class="kartu' + (m.jumlah > 0 ? " dipilih" : "") + '">' +
+                    '<img src="' + m.gambar + '" alt="' + m.nama + '" onerror="this.style.visibility=\'hidden\'">' +
+                    '<div><b>' + m.nama + '</b></div>' +
+                    '<div class="harga">' + rupiah(m.harga) + '</div>' +
+                    '<div class="qty">' +
+                    '<button data-i="' + i + '" data-aksi="kurang">−</button>' +
+                    '<input type="number" min="0" value="' + m.jumlah + '" data-i="' + i + '">' +
+                    '<button data-i="' + i + '" data-aksi="tambah">+</button>' +
+                    '</div></div>';
+            }
+            if (html === "") html = '<p class="kosong">Menu tidak ditemukan.</p>';
+            document.getElementById("daftar_menu").innerHTML = html;
+        }
+
+        function hitungDiskon(subtotal) {
+            if (subtotal > 100000) {
+                return subtotal * 0.1;
+            }
+            return 0;
+        }
+
+        function baris(teks, nilai, kelas) {
+            return '<div class="baris ' + (kelas || "") + '"><span>' + teks + '</span><span>' + nilai + '</span></div>';
+        }
+
+        function hitung() {
+            var hasil = document.getElementById("hasil");
+            var nama = document.getElementById("input_nama").value.trim();
+            var subtotal = 0;
+            var rincian = "";
+
+            for (var i = 0; i < menu.length; i++) {
+                if (isNaN(menu[i].jumlah) || menu[i].jumlah < 0) {
+                    hasil.innerHTML = '<p class="error">Jumlah ' + menu[i].nama + ' tidak valid.</p>';
+                    return;
+                }
+                if (menu[i].jumlah > 0) {
+                    var harga = menu[i].harga * menu[i].jumlah;
+                    subtotal += harga;
+                    rincian += baris(menu[i].nama + " x " + menu[i].jumlah, rupiah(harga));
+                }
+            }
+
+            if (subtotal === 0) {
+                hasil.innerHTML = '<p class="error">Belum ada menu yang dipesan.</p>';
+                return;
+            }
+
+            var diskon = hitungDiskon(subtotal);
+            var total = subtotal - diskon;
+
+            var out = "<p>Atas nama <b>" + nama + "</b></p>" + rincian + "<hr>";
+            if (diskon > 0) {
+                out += baris("Subtotal", rupiah(subtotal)) + baris("Diskon 10%", "-" + rupiah(diskon), "diskon");
+            }
+            out += baris("Total", rupiah(total), "total");
+            hasil.innerHTML = out;
+        }
+
+        function reset() {
+            for (var i = 0; i < menu.length; i++) menu[i].jumlah = 0;
+            document.getElementById("input_nama").value = "";
+            document.getElementById("hasil").innerHTML = '<p class="kosong">Belum ada pesanan dihitung.</p>';
+            tampilkanMenu();
+        }
+
+        var grid = document.getElementById("daftar_menu");
+
+        grid.addEventListener("click", function (e) {
+            var aksi = e.target.getAttribute("data-aksi");
+            if (!aksi) return;
+            var m = menu[e.target.getAttribute("data-i")];
+            if (aksi === "tambah") m.jumlah++;
+            if (aksi === "kurang" && m.jumlah > 0) m.jumlah--;
+            tampilkanMenu();
+        });
+
+        grid.addEventListener("change", function (e) {
+            var i = e.target.getAttribute("data-i");
+            if (i === null) return;
+            menu[i].jumlah = parseInt(e.target.value);
+            tampilkanMenu();
+        });
+
+        var tabs = document.querySelectorAll(".tab");
+        for (var t = 0; t < tabs.length; t++) {
+            tabs[t].addEventListener("click", function () {
+                kategoriAktif = this.getAttribute("data-kat");
+                for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove("aktif");
+                this.classList.add("aktif");
+                tampilkanMenu();
+            });
+        }
+
+        document.getElementById("cari").addEventListener("input", tampilkanMenu);
+        document.getElementById("tombol_hitung").addEventListener("click", hitung);
+        document.getElementById("tombol_reset").addEventListener("click", reset);
+        tampilkanMenu();
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+:root {
+    --green: #2e9e4f;
+    --green-dark: #1f7a3a;
+    --line: #ddd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f3f4f6;
+}
+
+.app { display: flex; min-height: 100vh; }
+
+aside {
+    width: 300px;
+    padding: 16px;
+    background: #fff;
+    border-right: 1px solid var(--line);
+}
+aside h3 { text-align: center; margin-top: 0; }
+
+main { flex: 1; padding: 16px; }
+
+input {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+}
+button { font: inherit; cursor: pointer; }
+
+#input_nama { width: 100%; margin-bottom: 12px; }
+#hasil { padding: 12px 0; border-top: 1px solid var(--line); }
+
+hr { border: 0; border-top: 1px dashed var(--line); margin: 8px 0; }
+
+.baris { display: flex; justify-content: space-between; padding: 3px 0; }
+.total { font-weight: bold; font-size: 18px; }
+.diskon { color: var(--green); }
+.error { color: #f51900; }
+.kosong { color: #888; text-align: center; }
+
+.btn-hitung {
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--green);
+    color: #fff;
+    font-weight: bold;
+}
+.btn-hitung:hover { background: var(--green-dark); }
+.btn-reset { width: 100%; padding: 8px; border: 0; background: none; color: #888; }
+
+.atas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+#cari { flex: 1; }
+.tab {
+    padding: 6px 12px;
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--green);
+}
+.tab.aktif { background: var(--green); color: #fff; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+}
+.kartu {
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-align: center;
+}
+.kartu.dipilih { border-color: var(--green); }
+.kartu img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #e9ecef;
+}
+.kartu img[src=""] { visibility: hidden; }
+.harga { color: #888; font-size: 13px; margin: 2px 0 8px; }
+.qty button { width: 30px; }
+.qty input { width: 48px; text-align: center; }
+.qty input::-webkit-inner-spin-button,
+.qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.qty input { -moz-appearance: textfield; appearance: textfield; }
+
+@media (max-width: 760px) {
+    .app { flex-direction: column-reverse; }
+    aside { width: 100%; border-right: 0; border-top: 1px solid var(--line); }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Nama: <input type="text" name="" id="input_nama">
+    <div class="">
+        Bilangan 1: <input type="text" id="bil1">
+        Bilangan 2: <input type="text" id="bil2">
+    </div>
+
+    <button onclick="jumlahan()">
+        Klik hasil
+    </button>
+
+    <script>
+        function jumlahan(){
+            var bilangan1 = (document.getElementById("bil1").value);
+            var bilangan2 = (document.getElementById("bil2").value);
+            var hasil = bilangan1 + bilangan2;
+
+            var nilai_nama = document.getElementById("input_nama").value;
+            alert("Halo "+nilai_nama + ",Hasil penjumlahan " +hasil);
+        }
+    </script>
+</body>
+</html>
