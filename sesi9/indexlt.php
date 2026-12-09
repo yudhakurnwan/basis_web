@@ -7,49 +7,36 @@
 </head>
 <body>
     <?php
-        include "koneksi.php";
-        &data = mysqli_query(
-            &conn,
-            "SELECT * FROM artikel"
+        include "koneksilt.php";
+        $data = mysqli_query(
+            $conn,
+            "SELECT * FROM artikel" 
         );
-    <table border="1">
-        <tr>
-            <td>Id</td>
-            <td>Judul</td>
-            <td>Isi</td>
-            <td>Tahun</td>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>lorem</td>
-            <td>lorem</td>
-            <td>2026</td>
-        </tr>
-        <tr>
-            <td>2</td>
-            <td>lorem</td>
-            <td>lorem</td>
-            <td>2026</td>
-        </tr>
-        <tr>
-            <td>3</td>
-            <td>lorem</td>
-            <td>lorem</td>
-            <td>2026</td>
-        </tr>
+    ?>
+        
+    <a href="tambah.php">
+        <button>Tambah Data</button>
+    </a>
 
+    <table border="1">
         <?php
-            while(&baris = mysqli_fetch_array(&data)){
+            while($baris = mysqli_fetch_array($data)){
         ?>
         <tr>
-                <td><?php echo &baris['id'] ?></td>
-                <td><?php echo &baris['judul'] ?></td>
-                <td><?php echo &baris['isi'] ?></td>
-                <td><?php echo &baris['tahun'] ?></td>
+                <td><?php echo $baris['id'] ?></td>
+                <td><?php echo $baris['judul'] ?></td>
+                <td><?php echo $baris['isi'] ?></td>
+                <td><?php echo $baris['tanggal'] ?></td>
+                <td>
+                    <a href="hapus.php?vh_id=<?php echo $baris['id'] ?>">
+                        <button>Hapus</button>
+                    </a>
+                </td>
             </tr>
-            <?php
+        <?php
             }
         ?>
     </table>
+    
 </body>
 </html>
