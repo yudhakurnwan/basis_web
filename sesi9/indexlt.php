@@ -20,7 +20,7 @@
 
     <table border="1">
         <?php
-            while($baris = mysqli_fetch_array($data)){
+            while($baris = mysqli_fetch_assoc($data)){
         ?>
         <tr>
                 <td><?php echo $baris['id'] ?></td>
@@ -31,6 +31,10 @@
                     <a href="hapus.php?vh_id=<?php echo $baris['id'] ?>">
                         <button>Hapus</button>
                     </a>
+                    <a href="edit.php?vh_id=<?= $baris['id'] ?>">
+                        <button>Edit</button>
+                    </a>
+                    
                 </td>
             </tr>
         <?php
