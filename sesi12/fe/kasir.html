@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Serba Ada</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f1f5f9; color: #0f172a; }
+        main { padding: 32px 40px; }
+        .merk { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .logo { width: 64px; height: 64px; }
+        h3 { margin: 0; font-size: 26px; }
+        p { margin: 4px 0 0; color: #64748b; }
+        button { margin: 0 8px 16px 0; padding: 11px 22px; border: 1px solid #1f5e4b; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        button:hover { filter: brightness(.93); }
+        #sembunyikan { background: #fff; color: #1f5e4b; }
+        #tampilkan { background: #1f5e4b; color: #fff; }
+        #memuat-data { background: #f2a33a; color: #050505; }
+        .panel { background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,.08); }
+        h2 { margin: 0 0 16px; font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; border: 0; }
+        th, td { padding: 18px 16px; border: 0; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f8fafc; color: #64748b; font-size: 12px; text-transform: uppercase; border-bottom: 3px solid #f2a33a; }
+        th:first-child, td:first-child { width: 80px; }
+        th:last-child, td:last-child { text-align: right; }
+        .nama { font-weight: 600; cursor: pointer; }
+        .nama:hover { color: #1f5e4b; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="top">
+            <div class="merk">
+                <img src="../asset/logo.png" alt="Logo Serba Ada" class="logo">
+                <div>
+                    <h3>Serba Ada</h3>
+                    <p>Toko Serba Ada adalah toko yang menyediakan berbagai macam kebutuhan sehari-hari dengan harga terjangkau dan kualitas terbaik. Apapun yang anda perlukan pasti di kami ada.</p>
+                </div>
+            </div>
+        </div>
+        <div>
+            <button id="sembunyikan">Sembunyikan</button>
+            <button id="tampilkan">Tampilkan</button>
+            <button id="memuat-data">Memuat Data</button>
+        </div>
+        <div class="panel">
+            <h2>Daftar Barang</h2>
+            <div class="tabel-barang">
+                <p>Klik "Memuat Data" untuk menampilkan barang.</p>
+            </div>
+        </div>
+    </main>
+    <script>
+        $(document).ready(function() {
+            $("#sembunyikan").click(function() {
+                $(".tabel-barang").hide();
+            });
+            $("#tampilkan").click(function() {
+                $(".tabel-barang").show();
+            });
+            $("#memuat-data").click(function() {
+                $.ajax({
+                    url: "../be/barang.php",
+                    success: function(data) {
+                        $(".tabel-barang").html(data).show();
+                    },
+                    error: function() {
+                        $(".tabel-barang").html("<p>Gagal memuat data barang.</p>").show();
+                    }
+                });
+            $(".tabel-barang").on("click", ".nama", function () { 
+                $(this).parent().css("background-color", "yellow"); });
+        });
+    });
+    </script>
+</body>
+</html>
